@@ -1,0 +1,100 @@
+<div class="container mt-4 p-4 shadow rounded bg-white">
+    <h2 class="mb-3">Product List</h2>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Expired</th>
+                <th>Expiry Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let p of productList; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ p.productName }}</td>
+                <td>{{ p.productPrice | currency:'INR' }}</td>
+                <td>{{ p.productCategory }}</td>
+                <td>{{ p.productDescription }}</td>
+                <td>
+                    <span class="badge" [ngClass]="p.isExpire ? 'bg-danger' : 'bg-success'">
+                        {{ p.isExpire ? 'Yes' : 'No' }}
+                    </span>
+                </td>
+                <td>{{ p.dateTime | date:'dd/MM/yyyy' }}</td>
+                <td>
+
+                    <button class="btn btn-sm btn-danger" (click)="deleteProduct(i)">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+
+            <tr *ngIf="productList.length === 0">
+                <td colspan="8" class="text-center text-muted">
+                    No products found
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="container mt-4 p-4 shadow rounded bg-white">
+    <h2 class=" mb-3">Add Product</h2>
+
+    <form #productForm="ngForm" (ngSubmit)="onSubmit()">
+
+        <!-- Product Name -->
+        <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-control" name="productName" [(ngModel)]="product.productName" />
+
+        </div>
+
+        <!-- Product Price -->
+        <div class="mb-3">
+            <label class="form-label">Product Price</label>
+            <input type="number" class="form-control" name="productPrice" [(ngModel)]="product.productPrice" min="0" />
+        </div>
+
+        <!-- Product Description -->
+        <div class="mb-3">
+            <label class="form-label">Product Description</label>
+            <textarea class="form-control" name="productDescription" [(ngModel)]="product.productDescription" rows="3">
+      </textarea>
+        </div>
+
+        <!-- Product Category -->
+        <div class="mb-3">
+            <label class="form-label">Product Category</label>
+            <select class="form-select" name="productCategory" [(ngModel)]="product.productCategory">
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Clothing">Clothing</option>
+            </select>
+        </div>
+
+        <!-- Is Expire -->
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" name="isExpire" [(ngModel)]="product.isExpire" />
+            <label class="form-check-label">Is Expired</label>
+        </div>
+
+        <!-- Expiry Date -->
+
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">
+            Save Product
+        </button>
+
+    </form>
+</div>
